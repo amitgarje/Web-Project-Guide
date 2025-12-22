@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A professional platform to help students discover real-world project ideas and choose the right technology stack">
+    <title>Project Guidance Platform - Home</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg" id="mainNavbar">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">ProjectGuide</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item ms-3">
+                        <a href="login.html" class="btn btn-nav-login">Login</a>
+                    </li>
+                    <li class="nav-item ms-2">
+                        <a href="signup.html" class="btn btn-nav-signup">Sign Up</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Build Real-World Projects with Confidence</h1>
+                <p class="hero-subtitle">
+                    A guided platform to help students discover explainable project ideas, 
+                    hackathon problem statements, and choose the right technology stack—without blindly copying AI code.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="window.location.href='signup.html'">
+                        Get Started
+                    </button>
+                    <button class="btn-secondary" onclick="window.location.href='login.html'">
+                        Login
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Real-World Projects Section -->
+    <section class="section" id="projects">
+        <div class="container">
+            <h2 class="section-title">Real-World Project Ideas</h2>
+            <p class="section-subtitle">
+                Explore curated project ideas designed for engineering students. 
+                Each project is categorized by difficulty and real-world applicability.
+            </p>
+            
+            <div class="project-cards-grid">
+                <!-- Project Card 1 -->
+                <div class="project-card">
+                    <div class="project-card-header">
+                        <div>
+                            <h3 class="project-card-title">Smart Attendance System</h3>
+                        </div>
+                        <span class="difficulty-badge difficulty-intermediate">Intermediate</span>
+                    </div>
+                    <p class="project-card-description">
+                        Build an automated attendance system using face recognition or QR codes. 
+                        Perfect for learning computer vision and database management.
+                    </p>
+                    <button class="btn-view-details" disabled title="Login to view details">
+                        View Details
+                    </button>
+                </div>
+
+                <!-- Project Card 2 -->
+                <div class="project-card">
+                    <div class="project-card-header">
+                        <div>
+                            <h3 class="project-card-title">Online Quiz Platform</h3>
+                        </div>
+                        <span class="difficulty-badge difficulty-beginner">Beginner</span>
+                    </div>
+                    <p class="project-card-description">
+                        Create a web-based quiz application with timer functionality and result analytics. 
+                        Great for understanding full-stack web development.
+                    </p>
+                    <button class="btn-view-details" disabled title="Login to view details">
+                        View Details
+                    </button>
+                </div>
+
+                <!-- Project Card 3 -->
+                <div class="project-card">
+                    <div class="project-card-header">
+                        <div>
+                            <h3 class="project-card-title">Project Recommendation System</h3>
+                        </div>
+                        <span class="difficulty-badge difficulty-advanced">Advanced</span>
+                    </div>
+                    <p class="project-card-description">
+                        Develop an ML-powered system that suggests projects based on student skills and interests. 
+                        Excellent for learning recommendation algorithms.
+                    </p>
+                    <button class="btn-view-details" disabled title="Login to view details">
+                        View Details
+                    </button>
+                </div>
+
+                <!-- Project Card 4 -->
+                <div class="project-card">
+                    <div class="project-card-header">
+                        <div>
+                            <h3 class="project-card-title">Medicine Delivery App</h3>
+                        </div>
+                        <span class="difficulty-badge difficulty-intermediate">Intermediate</span>
+                    </div>
+                    <p class="project-card-description">
+                        Build a mobile app for ordering medicines with real-time tracking. 
+                        Covers API integration, mobile UI/UX, and location services.
+                    </p>
+                    <button class="btn-view-details" disabled title="Login to view details">
+                        View Details
+                    </button>
+                </div>
+
+                <!-- Project Card 5 -->
+                <div class="project-card">
+                    <div class="project-card-header">
+                        <div>
+                            <h3 class="project-card-title">Student Management System</h3>
+                        </div>
+                        <span class="difficulty-badge difficulty-beginner">Beginner</span>
+                    </div>
+                    <p class="project-card-description">
+                        Create a comprehensive system for managing student records, courses, and grades. 
+                        Perfect for learning CRUD operations and database design.
+                    </p>
+                    <button class="btn-view-details" disabled title="Login to view details">
+                        View Details
+                    </button>
+                </div>
+
+                <!-- Project Card 6 -->
+                <div class="project-card">
+                    <div class="project-card-header">
+                        <div>
+                            <h3 class="project-card-title">Real-Time Chat Application</h3>
+                        </div>
+                        <span class="difficulty-badge difficulty-advanced">Advanced</span>
+                    </div>
+                    <p class="project-card-description">
+                        Develop a messaging platform with real-time communication using WebSockets. 
+                        Learn about real-time protocols and scalable architecture.
+                    </p>
+                    <button class="btn-view-details" disabled title="Login to view details">
+                        View Details
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about-section" id="about">
+        <div class="container">
+            <div class="about-content">
+                <h2 class="section-title">Why ProjectGuide?</h2>
+                <p class="section-subtitle">
+                    We help engineering students move beyond copy-paste coding to build 
+                    projects they can explain, defend, and be proud of.
+                </p>
+            </div>
+            
+            <div class="feature-list">
+                <div class="feature-item">
+                    <div class="feature-icon">💡</div>
+                    <h3 class="feature-title">Curated Ideas</h3>
+                    <p class="feature-description">
+                        Hand-picked project ideas suitable for viva, interviews, and hackathons
+                    </p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">🎯</div>
+                    <h3 class="feature-title">Tech Stack Guidance</h3>
+                    <p class="feature-description">
+                        Compare and choose the right technologies based on project requirements
+                    </p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">📚</div>
+                    <h3 class="feature-title">Learning Resources</h3>
+                    <p class="feature-description">
+                        Access structured resources to understand every aspect of your project
+                    </p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">🚀</div>
+                    <h3 class="feature-title">Career Ready</h3>
+                    <p class="feature-description">
+                        Build portfolio-worthy projects that impress recruiters and interviewers
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 ProjectGuide. Built for engineering students who want to learn the right way.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>

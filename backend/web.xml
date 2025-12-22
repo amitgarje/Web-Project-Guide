@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
+         http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+         version="4.0">
+    
+    <display-name>Project Guidance Platform</display-name>
+    
+    <description>
+        Web Application Deployment Descriptor for Project Guidance Platform
+        This is a placeholder for Step 1 (Frontend UI Only)
+        Will be configured with servlets in Step 2
+    </description>
+    
+    <!-- Welcome file list -->
+    <welcome-file-list>
+        <welcome-file>index.html</welcome-file>
+    </welcome-file-list>
+    
+    <!-- TODO: Step 2 - Add Servlet Mappings -->
+    <!--
+    Example servlet configuration (to be added in Step 2):
+    
+    <servlet>
+        <servlet-name>AuthServlet</servlet-name>
+        <servlet-class>com.projectguide.servlets.AuthServlet</servlet-class>
+    </servlet>
+    
+    <servlet-mapping>
+        <servlet-name>AuthServlet</servlet-name>
+        <url-pattern>/api/auth/*</url-pattern>
+    </servlet-mapping>
+    -->
+    
+    <!-- TODO: Step 2 - Add Session Configuration -->
+    <!--
+    <session-config>
+        <session-timeout>30</session-timeout>
+    </session-config>
+    -->
+    
+    <!-- TODO: Step 2 - Add Security Constraints -->
+    <!--
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>Protected Area</web-resource-name>
+            <url-pattern>/dashboard/*</url-pattern>
+        </web-resource-collection>
+        <auth-constraint>
+            <role-name>student</role-name>
+        </auth-constraint>
+    </security-constraint>
+    -->
+    
+</web-app>
