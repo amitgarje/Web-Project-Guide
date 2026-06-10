@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Project | ProjectGuide</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/projects.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .ai-assistant {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(6, 182, 212, 0.1));
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .ai-btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .ai-response-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 1rem;
+      margin-top: 1rem;
+      border-radius: var(--radius-sm);
+      min-height: 50px;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .ai-response-box.success {
+      border-color: var(--accent-success);
+    }
+
+    #projectHeroImage {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 2rem;
+      background-color: var(--bg-card);
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="dashboard.html" class="nav-brand">ProjectGuide</a>
+      <div class="nav-links">
+        <a href="dashboard.html" class="btn btn-outline" style="border:none;">← Back</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container fade-in" style="padding-top: 3rem; padding-bottom: 5rem;">
+
+    <!-- Hero Image -->
+    <img id="projectHeroImage" src="assets/images/default.png" alt="Project Cover"
+      onerror="this.onerror=null; this.src='assets/images/default.png'">
+
+    <div class="card-dark mb-5">
+      <div style="display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <!-- ID: projectTitle -->
+          <h1 id="projectTitle" style="color: var(--accent-primary); margin-bottom: 0.5rem;">Project Title</h1>
+          <p id="projectSourceLabel" style="font-size: 0.85rem; color: var(--text-muted);"></p>
+        </div>
+        <!-- ID: createProjectBtn -->
+        <button id="createProjectBtn" class="btn btn-primary btn-lg">Start This Project</button>
+      </div>
+
+      <!-- ID: detailedDescription -->
+      <p id="detailedDescription"
+        style="font-size: 1.1rem; color: var(--text-primary); margin-top: 1.5rem; line-height: 1.6;"></p>
+
+      <!-- Missing Data Message -->
+      <div id="noProjectMessage" class="hidden" style="color: var(--accent-warning); margin-top: 1rem;"></div>
+    </div>
+
+    <div class="dashboard-grid">
+      <div class="card-dark">
+        <h3 style="margin-bottom: 1rem; color: var(--text-primary);">Tech Stack</h3>
+        <!-- ID: projectTechStack -->
+        <ul id="projectTechStack" style="color: var(--text-secondary); padding-left: 1.2rem;">
+          <li>Loading...</li>
+        </ul>
+      </div>
+      <div class="card-dark">
+        <h3 style="margin-bottom: 1rem; color: var(--text-primary);">Learning Outcomes</h3>
+        <!-- ID: projectLearningValue -->
+        <p id="projectLearningValue" style="color: var(--text-secondary); line-height: 1.5;">Loading...</p>
+      </div>
+    </div>
+
+    <!-- Additional Details hidden/shown by JS logic -->
+    <div id="projectContent" style="display: none;">
+      <!-- These are used by logic but maybe not shown prominently if empty -->
+      <div id="problemExplanation"></div>
+      <div id="realLifeExample"></div>
+    </div>
+
+    <!-- AI ASSISTANT SECTION -->
+    <div class="ai-assistant">
+      <h2 style="color: var(--accent-success); margin-bottom: 0.5rem;"><i class="fas fa-robot"></i> AI Project Assistant
+      </h2>
+      <p style="color: var(--text-secondary); margin-bottom: 1rem;">Stuck? Ask for help or generate ideas instantly.</p>
+
+      <input type="text" id="aiQuestion" placeholder="Ask a specific question about this project..."
+        style="width: 100%; padding: 0.8rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: var(--bg-main); color: white;">
+
+      <div class="ai-btn-group">
+        <button id="btnExplain" class="btn btn-outline"
+          style="border-color: var(--accent-success); color: var(--text-primary);">Explain Problem</button>
+        <button id="btnExample" class="btn btn-outline"
+          style="border-color: var(--accent-success); color: var(--text-primary);">Real-Example</button>
+        <button id="btnSolve" class="btn btn-outline"
+          style="border-color: var(--accent-success); color: var(--text-primary);">How to Solve?</button>
+      </div>
+
+      <div id="aiResponse" class="ai-response-box">
+        AI response will appear here...
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="js/projects.js"></script>
+  <script src="js/about-project.js"></script>
+</body>
+
+</html>

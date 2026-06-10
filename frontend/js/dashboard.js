@@ -71,7 +71,7 @@ let selectedProjects = [];
 let allProjects = [];
 
 // Wait for DOM to be fully loaded
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     checkAuth();
     loadUserInfo();
     renderProjects();
@@ -84,7 +84,7 @@ document.addEventListener('DOMContentLoaded', function() {
  */
 function checkAuth() {
     const currentUser = localStorage.getItem('currentUser');
-    
+
     if (!currentUser) {
         window.location.href = 'login.html';
     }
@@ -95,20 +95,20 @@ function checkAuth() {
  */
 function loadUserInfo() {
     const currentUser = JSON.parse(localStorage.getItem('currentUser'));
-    
+
     if (currentUser) {
         // Update welcome title
         const welcomeTitle = document.getElementById('welcomeTitle');
         if (welcomeTitle) {
             welcomeTitle.textContent = `Welcome, ${currentUser.fullName}! 👋`;
         }
-        
+
         // Update user name
         const userName = document.getElementById('userName');
         if (userName) {
             userName.textContent = currentUser.fullName;
         }
-        
+
         // Update user avatar
         const userAvatar = document.getElementById('userAvatar');
         if (userAvatar) {
@@ -122,9 +122,83 @@ function loadUserInfo() {
  * Render all projects
  */
 function renderProjects() {
+    // In DEMO_MODE, ProjectPlatform is our source of truth
+    if (typeof ProjectPlatform !== 'undefined') {
+        const platformProjects = ProjectPlatform.getProjects();
+
+        realWorldProjects.length = 0;
+        hackathonProjects.length = 0;
+
+        platformProjects.forEach(p => {
+            // Logic:
+            // 1. If status is 'Completed', it goes to Gallery (hackathonProjects container for now)
+            // 2. If it's a seed project (ID < 100) and NOT completed, it goes to RealWorldProjects
+            // 3. If it's a user idea (Source 'custom') and NOT completed, maybe show in RealWorld or separate? 
+            //    For now, let's put templates in RealWorld, and Completed in Gallery.
+
+            if (p.status === 'Completed') {
+                // Clone to avoid modifying original reference if we change it for display
+                hackathonProjects.push({
+                    ...p,
+                    tags: p.tags || ['Community', 'Completed'],
+                    description: `Completed by Student in ${p.daysSpent || 14} days.`
+                });
+            } else {
+                // "Available" / Ongoing projects
+                // Only show default templates if they are not "in progress" by user? 
+                // Actually, dashboard should show templates to pick from.
+                // If p.id < 100, it's a template.
+                if (p.id < 100) {
+                    realWorldProjects.push(p);
+                }
+            }
+        });
+
+        // Also ensure default templates are always visible if the user hasn't messed them up
+        if (realWorldProjects.length === 0 && ProjectPlatform.seedProjects) {
+            // Re-seed? Or just rely on what we have.
+        }
+    }
+
+    // Legacy support for userIdeas (custom ideas)
+    try {
+        const raw = localStorage.getItem('userIdeas');
+        if (raw) {
+            const ideas = JSON.parse(raw);
+            // Show custom ideas in RealWorld list too? Or separate? 
+            // Let's add them to Real World list as "Your Custom Ideas"
+            if (Array.isArray(ideas)) {
+                ideas.forEach((idea, index) => {
+                    // Only if not already there
+                    if (!realWorldProjects.some(pp => pp.title === idea.title)) {
+                        realWorldProjects.unshift({ // Add to top
+                            id: 2000 + index,
+                            title: idea.title || 'Custom idea',
+                            description: idea.problemDescription || 'Custom project idea.',
+                            tags: ['Custom'],
+                            techStack: ['All'],
+                            reasoning: 'Your custom idea.',
+                            category: 'Custom'
+                        });
+                    }
+                });
+            }
+        }
+    } catch (e) { }
+
     renderProjectSection('realWorldProjects', realWorldProjects);
-    renderProjectSection('hackathonProjects', hackathonProjects);
-    
+
+    // Render Community Gallery
+    const galleryContainer = document.getElementById('hackathonProjects');
+    if (galleryContainer) {
+        galleryContainer.innerHTML = '';
+        if (hackathonProjects.length === 0) {
+            galleryContainer.innerHTML = '<p class="text-muted text-center col-12">No projects in the gallery yet. Complete a project to see it here!</p>';
+        } else {
+            renderProjectSection('hackathonProjects', hackathonProjects);
+        }
+    }
+
     // Store all projects for comparison
     allProjects = [...realWorldProjects, ...hackathonProjects];
 }
@@ -136,9 +210,9 @@ function renderProjects() {
  */
 function renderProjectSection(containerId, projects) {
     const container = document.getElementById(containerId);
-    
+
     if (!container) return;
-    
+
     container.innerHTML = projects.map(project => `
         <div class="dashboard-project-card" data-project-id="${project.id}">
             <div class="card-checkbox-container">
@@ -169,12 +243,12 @@ function renderProjectSection(containerId, projects) {
  */
 function getTagClass(tag) {
     const tagLower = tag.toLowerCase();
-    
+
     if (tagLower.includes('java')) return 'tag-java';
     if (tagLower.includes('web') || tagLower.includes('react') || tagLower.includes('node')) return 'tag-web';
     if (tagLower.includes('ml') || tagLower.includes('ai')) return 'tag-ml';
     if (tagLower.includes('mobile')) return 'tag-mobile';
-    
+
     return '';
 }
 
@@ -186,28 +260,28 @@ function initializeEventListeners() {
     document.querySelectorAll('.card-checkbox').forEach(checkbox => {
         checkbox.addEventListener('change', handleCheckboxChange);
     });
-    
+
     // Card click events
     document.querySelectorAll('.dashboard-project-card').forEach(card => {
         card.addEventListener('click', handleCardClick);
     });
-    
+
     // Compare button
     const compareBtn = document.getElementById('compareBtn');
     if (compareBtn) {
         compareBtn.addEventListener('click', showComparisonModal);
     }
-    
+
     // Clear button
     const clearBtn = document.getElementById('clearBtn');
     if (clearBtn) {
         clearBtn.addEventListener('click', clearSelection);
     }
-    
+
     // Close modal on overlay click
     const modalOverlay = document.getElementById('comparisonModal');
     if (modalOverlay) {
-        modalOverlay.addEventListener('click', function(e) {
+        modalOverlay.addEventListener('click', function (e) {
             if (e.target === modalOverlay) {
                 closeComparisonModal();
             }
@@ -221,10 +295,10 @@ function initializeEventListeners() {
  */
 function handleCheckboxChange(e) {
     e.stopPropagation();
-    
+
     const projectId = parseInt(this.dataset.projectId);
     const card = document.querySelector(`.dashboard-project-card[data-project-id="${projectId}"]`);
-    
+
     if (this.checked) {
         // Check if already 2 selected
         if (selectedProjects.length >= 2) {
@@ -232,31 +306,34 @@ function handleCheckboxChange(e) {
             alert('You can only select up to 2 projects for comparison');
             return;
         }
-        
+
         selectedProjects.push(projectId);
         card.classList.add('selected');
     } else {
         selectedProjects = selectedProjects.filter(id => id !== projectId);
         card.classList.remove('selected');
     }
-    
+
     updateCompareSection();
 }
 
 /**
- * Handle card click (toggle checkbox)
+ * Handle card click - Navigate to about-project page
  * @param {Event} e - Click event
  */
 function handleCardClick(e) {
-    // Don't toggle if clicking checkbox directly
+    // Don't navigate if clicking checkbox directly
     if (e.target.classList.contains('card-checkbox')) return;
-    
+
     const projectId = parseInt(this.dataset.projectId);
-    const checkbox = document.getElementById(`checkbox-${projectId}`);
-    
-    if (checkbox) {
-        checkbox.checked = !checkbox.checked;
-        checkbox.dispatchEvent(new Event('change'));
+    const project = allProjects.find(p => p.id === projectId);
+
+    if (project) {
+        // Store selected project in localStorage
+        localStorage.setItem('selectedProject', JSON.stringify(project));
+
+        // Navigate to about-project page
+        window.location.href = 'about-project.html';
     }
 }
 
@@ -267,11 +344,11 @@ function updateCompareSection() {
     const compareSection = document.getElementById('compareSection');
     const compareBtn = document.getElementById('compareBtn');
     const compareCount = document.getElementById('compareCount');
-    
+
     if (selectedProjects.length > 0) {
         compareSection.classList.add('visible');
         compareCount.textContent = `${selectedProjects.length} selected`;
-        
+
         if (selectedProjects.length === 2) {
             compareBtn.disabled = false;
         } else {
@@ -289,11 +366,11 @@ function clearSelection() {
     selectedProjects.forEach(projectId => {
         const checkbox = document.getElementById(`checkbox-${projectId}`);
         const card = document.querySelector(`.dashboard-project-card[data-project-id="${projectId}"]`);
-        
+
         if (checkbox) checkbox.checked = false;
         if (card) card.classList.remove('selected');
     });
-    
+
     selectedProjects = [];
     updateCompareSection();
 }
@@ -303,15 +380,15 @@ function clearSelection() {
  */
 function showComparisonModal() {
     if (selectedProjects.length !== 2) return;
-    
+
     const project1 = allProjects.find(p => p.id === selectedProjects[0]);
     const project2 = allProjects.find(p => p.id === selectedProjects[1]);
-    
+
     if (!project1 || !project2) return;
-    
+
     const modalBody = document.getElementById('modalBody');
     const modal = document.getElementById('comparisonModal');
-    
+
     // Generate comparison content
     modalBody.innerHTML = `
         <div class="comparison-grid">
@@ -357,7 +434,7 @@ function showComparisonModal() {
             </p>
         </div>
     `;
-    
+
     // Show modal
     modal.classList.add('active');
     document.body.style.overflow = 'hidden'; // Prevent background scrolling
@@ -377,8 +454,21 @@ function closeComparisonModal() {
  */
 function handleLogout() {
     const confirmLogout = confirm('Are you sure you want to logout?');
-    
+
     if (confirmLogout) {
+        // Inform backend session as well (best-effort; ignore errors)
+        try {
+            const payload = new URLSearchParams();
+            payload.append('action', 'logout');
+            fetch('/auth', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: payload.toString()
+            }).catch(() => { });
+        } catch (e) {
+            // Ignore client-side errors here
+        }
+
         localStorage.removeItem('currentUser');
         window.location.href = 'index.html';
     }

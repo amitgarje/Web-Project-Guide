@@ -1,97 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Login to ProjectGuide and continue building your projects">
-    <title>Login - ProjectGuide</title>
-    
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    
-    <!-- Custom CSS -->
+    <title>Login | ProjectGuide</title>
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/auth.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+        }
+
+        .auth-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 400px;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--bg-input);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-sm);
+            color: white;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.2);
+        }
+    </style>
 </head>
+
 <body>
+
     <div class="auth-container">
-        <div class="auth-card">
-            <!-- Header -->
-            <div class="auth-header">
-                <a href="index.html" class="auth-logo">ProjectGuide</a>
-                <h2 class="auth-title">Welcome Back</h2>
-                <p class="auth-subtitle">Login to continue your learning journey</p>
+        <div class="auth-card fade-in">
+            <div class="text-center mb-5">
+                <a href="index.html"
+                    style="font-size: 1.5rem; font-weight: 800; display: block; margin-bottom: 1rem; color: white;">ProjectGuide</a>
+                <h1 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Welcome Back</h1>
+                <p style="color: var(--text-secondary);">Continue your development journey</p>
             </div>
 
-            <!-- Alert Container (for error/success messages) -->
-            <div id="alertContainer"></div>
-
-            <!-- Login Form -->
-            <form class="auth-form" id="loginForm" novalidate>
-                <!-- Email -->
+            <form id="loginForm">
                 <div class="form-group">
-                    <label for="email" class="form-label required">Email Address</label>
-                    <input 
-                        type="email" 
-                        class="form-input" 
-                        id="email" 
-                        name="email"
-                        placeholder="Enter your email"
-                        required
-                    >
-                    <span class="form-error" id="emailError"></span>
+                    <label>Email Address</label>
+                    <input type="email" id="email" placeholder="you@college.edu" required>
                 </div>
-
-                <!-- Password -->
+                <!-- Password optional for demo, but kept for UI -->
                 <div class="form-group">
-                    <label for="password" class="form-label required">Password</label>
-                    <input 
-                        type="password" 
-                        class="form-input" 
-                        id="password" 
-                        name="password"
-                        placeholder="Enter your password"
-                        required
-                    >
-                    <span class="form-error" id="passwordError"></span>
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="••••••••">
                 </div>
-
-                <!-- Remember Me & Forgot Password -->
-                <div class="auth-links">
-                    <div class="form-checkbox-group">
-                        <input 
-                            type="checkbox" 
-                            class="form-checkbox" 
-                            id="rememberMe" 
-                            name="rememberMe"
-                        >
-                        <label for="rememberMe" class="form-checkbox-label">Remember me</label>
-                    </div>
-                    <a href="#" class="auth-link" onclick="alert('Password recovery coming in next version!'); return false;">
-                        Forgot password?
-                    </a>
-                </div>
-
-                <!-- Submit Button -->
-                <button type="submit" class="btn-auth" id="loginBtn">
-                    Login
-                </button>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
             </form>
 
-            <!-- Footer Links -->
-            <div class="auth-footer">
-                <p class="auth-footer-text">
-                    Don't have an account? 
-                    <a href="signup.html" class="auth-footer-link">Sign up</a>
-                </p>
+            <div class="text-center mt-5" style="margin-top: 1.5rem; font-size: 0.9rem;">
+                <p style="color: var(--text-secondary);">New here? <a href="signup.html">Create an account</a></p>
+                <div id="loginMessage" style="margin-top: 1rem; color: var(--accent-danger);"></div>
             </div>
         </div>
     </div>
 
-    <!-- Bootstrap 5 JS Bundle -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    
-    <!-- Custom JavaScript -->
-    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Inline Auth Logic for Stability
+        document.getElementById('loginForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            if (email) {
+                // Mock Login
+                const user = {
+                    fullName: email.split('@')[0],
+                    email: email,
+                    role: 'Student'
+                };
+                ProjectPlatform.saveUser(user);
+                window.location.href = 'dashboard.html';
+            }
+        });
+    </script>
 </body>
+
 </html>

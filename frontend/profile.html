@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | ProjectGuide</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .profile-header {
+            text-align: center;
+            padding: 4rem 1rem;
+            background: linear-gradient(180deg, rgba(139, 92, 246, 0.1) 0%, rgba(15, 23, 42, 0) 100%);
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 3px solid var(--accent-primary);
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--text-muted);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .badge-card {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="dashboard.html" class="nav-brand">← Dashboard</a>
+            <a href="#" onclick="ProjectPlatform.logout()" style="color: var(--text-muted);">Logout</a>
+        </div>
+    </nav>
+
+    <div class="profile-header fade-in">
+        <div class="avatar" id="profileAvatar">👤</div>
+        <h1 id="profileName" style="margin-bottom: 0.5rem;">Student Name</h1>
+        <p id="profileEmail" style="color: var(--text-secondary);">student@college.edu</p>
+    </div>
+
+    <div class="container fade-in">
+        <div class="card-dark mb-5">
+            <h2 style="margin-bottom: 1.5rem; color: var(--accent-primary);">Achievements</h2>
+            <div class="achievement-grid" id="achievementsList">
+                <p style="color: var(--text-muted);">Complete projects to unlock badges.</p>
+            </div>
+        </div>
+
+        <div class="card-dark">
+            <h2 style="margin-bottom: 1.5rem;">Stats</h2>
+            <div style="display: flex; gap: 4rem; justify-content: center;">
+                <div class="text-center">
+                    <div style="font-size: 2rem; font-weight: 800; color: var(--text-primary);" id="statCompleted">0
+                    </div>
+                    <div style="color: var(--text-muted);">Completed</div>
+                </div>
+                <div class="text-center">
+                    <div style="font-size: 2rem; font-weight: 800; color: var(--text-primary);" id="statOngoing">0</div>
+                    <div style="color: var(--text-muted);">Ongoing</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = ProjectPlatform.getUser();
+            if (!user) { window.location.href = 'login.html'; return; }
+
+            document.getElementById('profileName').textContent = user.fullName || "Student";
+            document.getElementById('profileEmail').textContent = user.email || "No Email";
+
+            // Stats
+            const projects = ProjectPlatform.getProjects();
+            const completed = projects.filter(p => p.status === 'Completed').length;
+            const ongoing = projects.filter(p => p.status !== 'Completed').length;
+
+            document.getElementById('statCompleted').textContent = completed;
+            document.getElementById('statOngoing').textContent = ongoing;
+
+            // Badges
+            const badgeContainer = document.getElementById('achievementsList');
+            if (completed > 0) {
+                badgeContainer.innerHTML = `
+                    <div class="badge-card">
+                        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🚀</div>
+                        <h4>Launcher</h4>
+                        <p style="font-size: 0.8rem; color: var(--text-muted);">Shipped 1st Project</p>
+                    </div>
+                `;
+            }
+            if (completed >= 3) {
+                badgeContainer.innerHTML += `
+                    <div class="badge-card">
+                        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🔥</div>
+                        <h4>Builder</h4>
+                        <p style="font-size: 0.8rem; color: var(--text-muted);">Shipped 3+ Projects</p>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+
+</html>

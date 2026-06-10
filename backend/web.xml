@@ -4,53 +4,79 @@
          xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
          http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
          version="4.0">
-    
+
     <display-name>Project Guidance Platform</display-name>
-    
+
     <description>
-        Web Application Deployment Descriptor for Project Guidance Platform
-        This is a placeholder for Step 1 (Frontend UI Only)
-        Will be configured with servlets in Step 2
+        Web Application Deployment Descriptor for Project Guidance Platform.
+        This version includes basic servlet mappings for authentication,
+        project management, progress tracking and profile APIs.
     </description>
-    
+
     <!-- Welcome file list -->
     <welcome-file-list>
         <welcome-file>index.html</welcome-file>
     </welcome-file-list>
-    
-    <!-- TODO: Step 2 - Add Servlet Mappings -->
-    <!--
-    Example servlet configuration (to be added in Step 2):
-    
+
+    <!-- ============================= -->
+    <!-- Servlet Definitions           -->
+    <!-- ============================= -->
+
     <servlet>
         <servlet-name>AuthServlet</servlet-name>
-        <servlet-class>com.projectguide.servlets.AuthServlet</servlet-class>
+        <servlet-class>com.projectguidanceplatform.controllers.AuthServlet</servlet-class>
     </servlet>
-    
+
+    <servlet>
+        <servlet-name>ProjectServlet</servlet-name>
+        <servlet-class>com.projectguidanceplatform.controllers.ProjectServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>ProgressServlet</servlet-name>
+        <servlet-class>com.projectguidanceplatform.controllers.ProgressServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>ProfileServlet</servlet-name>
+        <servlet-class>com.projectguidanceplatform.controllers.ProfileServlet</servlet-class>
+    </servlet>
+
+    <!-- ============================= -->
+    <!-- Servlet Mappings              -->
+    <!-- ============================= -->
+
+    <!-- Authentication endpoints: /auth -->
     <servlet-mapping>
         <servlet-name>AuthServlet</servlet-name>
-        <url-pattern>/api/auth/*</url-pattern>
+        <url-pattern>/auth</url-pattern>
     </servlet-mapping>
-    -->
-    
-    <!-- TODO: Step 2 - Add Session Configuration -->
-    <!--
+
+    <!-- Project CRUD + completion: /projects -->
+    <servlet-mapping>
+        <servlet-name>ProjectServlet</servlet-name>
+        <url-pattern>/projects</url-pattern>
+    </servlet-mapping>
+
+    <!-- Progress tracking: /progress -->
+    <servlet-mapping>
+        <servlet-name>ProgressServlet</servlet-name>
+        <url-pattern>/progress</url-pattern>
+    </servlet-mapping>
+
+    <!-- Profile + achievements: /profile -->
+    <servlet-mapping>
+        <servlet-name>ProfileServlet</servlet-name>
+        <url-pattern>/profile</url-pattern>
+    </servlet-mapping>
+
+    <!-- ============================= -->
+    <!-- Session Configuration         -->
+    <!-- ============================= -->
+
     <session-config>
+        <!-- Session timeout in minutes -->
         <session-timeout>30</session-timeout>
     </session-config>
-    -->
-    
-    <!-- TODO: Step 2 - Add Security Constraints -->
-    <!--
-    <security-constraint>
-        <web-resource-collection>
-            <web-resource-name>Protected Area</web-resource-name>
-            <url-pattern>/dashboard/*</url-pattern>
-        </web-resource-collection>
-        <auth-constraint>
-            <role-name>student</role-name>
-        </auth-constraint>
-    </security-constraint>
-    -->
-    
+
 </web-app>

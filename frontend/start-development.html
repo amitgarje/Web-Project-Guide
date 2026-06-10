@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timeline | ProjectGuide</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .timeline-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding-left: 2rem;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 4rem;
+            opacity: 0.3;
+            transition: opacity 0.5s;
+        }
+
+        .timeline-item.active {
+            opacity: 1;
+        }
+
+        .timeline-item.completed {
+            opacity: 0.6;
+        }
+
+        /* Dim completed slightly */
+
+        .timeline-dot {
+            position: absolute;
+            left: -9px;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--bg-dark);
+            border: 2px solid var(--text-muted);
+            z-index: 10;
+        }
+
+        .timeline-item.active .timeline-dot {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 15px var(--accent-primary);
+        }
+
+        .timeline-item.completed .timeline-dot {
+            background: var(--accent-success);
+            border-color: var(--accent-success);
+        }
+
+        .focus-hero {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(16, 185, 129, 0.05));
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="dashboard.html" class="nav-brand" style="font-size:1.2rem;">← Back to Center</a>
+            <div style="text-align:center;">
+                <span id="projectTitleDisplay" style="font-weight:700; color:var(--text-primary);"></span>
+            </div>
+            <span class="global-timer-display"></span>
+        </div>
+    </nav>
+
+    <div class="container fade-in" style="padding-top: 3rem;">
+
+        <!-- CURRENT FOCUS -->
+        <div style="text-align:center; margin-bottom: 2rem;">
+            <p id="projectDescDisplay" style="color:var(--text-secondary); font-size: 0.9rem;"></p>
+        </div>
+
+        <div class="focus-hero" id="focusHero">
+            <h5
+                style="color: var(--accent-primary); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem;">
+                Current Objective</h5>
+            <h1 id="focusTitle" style="font-size: 2.5rem; margin-bottom: 1rem;">Setup & Planning</h1>
+            <p id="focusDesc" style="color: var(--text-secondary); max-width: 600px; margin: 0 auto 2rem;">Define your
+                problem statement clearly. Don't touch code yet.</p>
+            <button id="focusActionBtn" class="btn btn-primary">Mark Stage Complete</button>
+        </div>
+
+        <!-- TIMELINE -->
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+            <div id="timelineItems">
+                <!-- Injected via JS -->
+                <p style="color:var(--text-muted);">Configure project to see timeline.</p>
+            </div>
+
+            <!-- Setup Block (Visible if no timeline) -->
+            <div id="setupBlock" class="card-dark hidden">
+                <h2>Project Configuration</h2>
+                <p style="color:var(--text-secondary); margin-bottom:1rem;">How many days do you have?</p>
+                <input type="number" id="daysInput" value="14"
+                    style="padding:0.5rem; border-radius:4px; border:none; margin-right:1rem; width:80px;">
+                <button id="generateBtn" class="btn btn-primary">Generate Project Plan</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/start-development.js"></script>
+    <!-- Ensure start-development.js logic is compatible or I will overwrite it next step -->
+</body>
+
+</html>

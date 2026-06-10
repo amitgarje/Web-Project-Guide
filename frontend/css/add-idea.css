@@ -1,0 +1,122 @@
+/* Add Idea Page Styling */
+
+.add-idea-container {
+  background: #f4f6fb;
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Navbar */
+.dashboard-navbar {
+  background: #0d6efd;
+  padding: 14px 0;
+}
+
+.dashboard-navbar .navbar-brand,
+.dashboard-navbar .btn-back {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Card */
+.add-idea-card {
+  background: #ffffff;
+  margin: 40px auto;
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 800px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Header */
+.add-idea-title {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.add-idea-subtitle {
+  color: #666;
+  margin-bottom: 25px;
+}
+
+/* Form */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.form-textarea {
+  resize: vertical;
+}
+
+/* Guidelines */
+.guidelines-box {
+  background: #f0f4ff;
+  padding: 15px;
+  border-radius: 8px;
+  margin: 25px 0;
+}
+
+.guidelines-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.guidelines-list {
+  margin: 10px 0 0;
+  padding-left: 18px;
+}
+
+/* Buttons */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-submit {
+  background: #0d6efd;
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 6px;
+}
+
+.btn-cancel {
+  background: #e0e0e0;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 6px;
+}
+
+/* Feedback messages (used by JS) */
+.feedback-error {
+  background: #ffe0e0;
+  color: #b00020;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+}
+
+.feedback-success {
+  background: #e0f7e9;
+  color: #1b7f3a;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+}

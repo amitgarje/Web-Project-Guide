@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Idea | ProjectGuide</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--bg-input);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-sm);
+            color: white;
+            outline: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="dashboard.html" class="nav-brand">ProjectGuide</a>
+            <div class="nav-links">
+                <a href="dashboard.html" class="btn btn-outline" style="border:none;">← Back</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container fade-in" style="padding-top: 3rem; max-width: 700px;">
+        <div class="text-center mb-5">
+            <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">Add Your Project Idea</h1>
+            <p style="color: var(--text-secondary);">Don't see a template you like? Define your own.</p>
+        </div>
+
+        <div class="card-dark">
+            <form id="addIdeaForm">
+                <label class="form-label">Project Title</label>
+                <input type="text" id="title" class="form-control" placeholder="e.g., AI Powered Traffic Light"
+                    required>
+
+                <label class="form-label">Description</label>
+                <textarea id="desc" class="form-control" placeholder="What problem does it solve?" required></textarea>
+
+                <label class="form-label">Primary Technology</label>
+                <select id="tech" class="form-control">
+                    <option value="Web">Web (React/Node)</option>
+                    <option value="Mobile">Mobile (Flutter/Android)</option>
+                    <option value="IoT">IoT (Arduino/RasPi)</option>
+                    <option value="ML">Machine Learning (Python)</option>
+                </select>
+
+                <div class="text-center mt-5">
+                    <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">Create Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.getElementById('addIdeaForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const title = document.getElementById('title').value;
+            const desc = document.getElementById('desc').value;
+            const tech = document.getElementById('tech').value;
+
+            if (title && desc) {
+                const newProject = {
+                    id: Date.now(),
+                    title: title,
+                    description: desc,
+                    technology: tech,
+                    status: 'Planned',
+                    progress: 0
+                };
+                ProjectPlatform.saveProject(newProject);
+                // Go to Customize (days setup) or directly to Start?
+                // Flow: Dashboard -> Add -> (Customize) -> Start
+                // Let's go to Start Development directly but pass ID, which will trigger "Configure Days" there.
+                localStorage.setItem('currentProjectId', newProject.id);
+                window.location.href = 'start-development.html';
+            }
+        });
+    </script>
+</body>
+
+</html>

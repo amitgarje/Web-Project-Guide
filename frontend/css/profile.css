@@ -1,0 +1,277 @@
+/* Profile Page Styles */
+
+.profile-body {
+  background: #f3f4ff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.profile-header {
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+}
+
+.profile-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+}
+
+.profile-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.profile-nav a {
+  font-size: 0.88rem;
+  color: #4b5563;
+}
+
+.nav-logout {
+  border: none;
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.profile-main {
+  padding: 1.75rem 0 2.5rem;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.9fr);
+  gap: 1.5rem;
+}
+
+.profile-column .card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 1.4rem 1.6rem;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+  margin-bottom: 1.1rem;
+}
+
+.profile-header-block {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.profile-text h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.4rem;
+}
+
+.muted {
+  color: #6b7280;
+}
+
+.small {
+  font-size: 0.82rem;
+}
+
+.profile-form .field {
+  margin-bottom: 0.75rem;
+}
+
+.profile-form label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.profile-form textarea,
+.profile-form input[type='url'] {
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 0.9rem;
+}
+
+.profile-form textarea:focus,
+.profile-form input[type='url']:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+}
+
+#profileMessages {
+  margin-bottom: 0.5rem;
+}
+
+.alert-success-profile,
+.alert-error-profile {
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+.alert-success-profile {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.alert-error-profile {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+/* Projects list */
+
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.project-item {
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  padding: 0.6rem 0.7rem;
+  background: #f9fafb;
+}
+
+.project-header-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.2rem;
+}
+
+.project-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.project-meta {
+  font-size: 0.78rem;
+  color: #6b7280;
+}
+
+.progress-bar {
+  margin-top: 0.2rem;
+  height: 6px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #22c55e, #16a34a);
+}
+
+.project-footer {
+  margin-top: 0.3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+}
+
+.project-footer button {
+  border: none;
+  background: #2563eb;
+  color: #ffffff;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.project-footer button.secondary {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+/* Achievements */
+
+.achievements-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.achievement-item {
+  border-radius: 10px;
+  background: #ecfdf3;
+  border: 1px solid #bbf7d0;
+  padding: 0.6rem 0.7rem;
+}
+
+.achievement-item h3 {
+  margin: 0 0 0.15rem;
+  font-size: 0.94rem;
+}
+
+.achievement-item p {
+  margin: 0;
+  font-size: 0.83rem;
+  color: #166534;
+}
+
+/* Community gallery */
+
+.community-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.community-item {
+  border-radius: 10px;
+  padding: 0.5rem 0.65rem;
+  background: #f9fafb;
+  border: 1px dashed #d1d5db;
+}
+
+.community-item h3 {
+  margin: 0 0 0.15rem;
+  font-size: 0.92rem;
+}
+
+.community-item p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #4b5563;
+}
+
+@media (max-width: 960px) {
+  .profile-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .profile-header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+}

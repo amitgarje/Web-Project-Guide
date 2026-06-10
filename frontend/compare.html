@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Projects | ProjectGuide</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/projects.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">ProjectGuide</a>
+            <div class="nav-links">
+                <a href="index.html" class="btn btn-outline">Back to Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container fade-in" style="margin-top: 4rem;">
+        <div class="text-center mb-5">
+            <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem; color: var(--text-primary);">Project Comparison</h1>
+            <p style="color: var(--text-secondary);">Analyze and choose the best project for you.</p>
+        </div>
+
+        <div id="comparison-container" class="comparison-table-container">
+            <!-- Table injected by JS -->
+            <p style="text-align: center; color: var(--text-muted);">Loading comparison...</p>
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem;">
+            <button onclick="window.history.back()" class="btn btn-outline">Go Back</button>
+        </div>
+    </div>
+
+    <script src="js/projects.js"></script>
+    <script src="js/projects-render.js"></script>
+    <script src="js/compare.js"></script>
+</body>
+
+</html>

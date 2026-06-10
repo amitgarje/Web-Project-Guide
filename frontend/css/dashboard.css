@@ -84,6 +84,55 @@
     padding: var(--spacing-xl) 0;
 }
 
+/* Add Your Own Idea Button */
+.btn-add-idea {
+    padding: 1rem 2.5rem;
+    background: linear-gradient(135deg, var(--primary-violet), var(--primary-blue));
+    color: var(--bg-white);
+    border: none;
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-base);
+    box-shadow: var(--shadow-md);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.btn-add-idea:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-add-idea .add-icon {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.dashboard-actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-sm);
+}
+
+.btn-view-profile {
+    padding: 0.85rem 1.8rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-white);
+    color: var(--text-dark);
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition-base);
+}
+
+.btn-view-profile:hover {
+    background-color: var(--bg-light);
+}
+
 .section-header {
     display: flex;
     justify-content: space-between;

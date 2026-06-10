@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configure Project | ProjectGuide</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .config-option {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 1rem;
+        }
+
+        .config-option:hover {
+            border-color: var(--accent-primary);
+        }
+
+        .config-option.selected {
+            border-color: var(--accent-primary);
+            background: rgba(139, 92, 246, 0.05);
+        }
+
+        .days-input {
+            background: var(--bg-dark);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 2rem;
+            width: 100px;
+            text-align: center;
+            border-radius: var(--radius-sm);
+            padding: 0.5rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="dashboard.html" class="nav-brand">ProjectGuide</a>
+        </div>
+    </nav>
+
+    <div class="container fade-in" style="padding-top: 3rem; max-width: 800px;">
+        <h1 class="text-center mb-5">Setup Your Project Plan</h1>
+
+        <div class="card-dark">
+            <h2 id="projTitle" style="color: var(--accent-primary); margin-bottom: 1rem;">Project Title</h2>
+            <p id="projDesc" style="color: var(--text-secondary); margin-bottom: 2rem;"></p>
+
+            <hr style="border-color: rgba(255,255,255,0.1); margin-bottom: 2rem;">
+
+            <div style="margin-bottom: 2rem;">
+                <label style="display: block; margin-bottom: 1rem;">How many days do you have until submission?</label>
+                <div style="display: flex; align-items: center; justify-content: center; gap: 1rem;">
+                    <button class="btn btn-outline" onclick="adjDays(-1)">-</button>
+                    <input type="number" id="days" class="days-input" value="14">
+                    <button class="btn btn-outline" onclick="adjDays(1)">+</button>
+                </div>
+                <p class="text-center mt-5" style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.5rem;">
+                    We will generate a detailed timeline based on this duration.
+                </p>
+            </div>
+
+            <button id="startBtn" class="btn btn-primary"
+                style="width: 100%; padding: 1rem; font-size: 1.2rem;">Generate Timeline & Start Timer</button>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        const pid = localStorage.getItem('currentProjectId');
+        const project = ProjectPlatform.getProject(pid);
+
+        if (project) {
+            document.getElementById('projTitle').textContent = project.title;
+            document.getElementById('projDesc').textContent = project.description;
+        }
+
+        function adjDays(n) {
+            const el = document.getElementById('days');
+            let v = parseInt(el.value) + n;
+            if (v < 1) v = 1;
+            el.value = v;
+        }
+
+        document.getElementById('startBtn').addEventListener('click', () => {
+            const days = document.getElementById('days').value;
+            // Mark project active? Currently start-development.js handles the logic of "Setting up" if no data exists.
+            // But if we use this page, we can pre-seed.
+            // Let's just forward to start-development.html and let it handle the "No Data" state by reading the days from query param or just re-using the logic.
+            // Actually, better: Let's do the setup HERE.
+
+            const stages = [
+                { id: 1, title: 'Understand The Problem', desc: 'Define core features and user flow.', status: 'active' },
+                { id: 2, title: 'Architecture Design', desc: 'Draw ER diagrams and flowcharts.', status: 'locked' },
+                { id: 3, title: 'Frontend Setup', desc: 'Initialize project, responsive grid, and basic UI.', status: 'locked' },
+                { id: 4, title: 'Backend API Logic', desc: 'Setup server routes and simple controllers.', status: 'locked' },
+                { id: 5, title: 'Database Integration', desc: 'Connect to database and run migrations.', status: 'locked' },
+                { id: 6, title: 'Final Testing & Deployment', desc: 'Fix bugs and prepare for demo.', status: 'locked' }
+            ];
+
+            const data = {
+                timeline: stages,
+                totalDays: parseInt(days),
+                startDate: new Date().toISOString()
+            };
+
+            localStorage.setItem(`project_data_${pid}`, JSON.stringify(data));
+            GlobalTimer.start(parseInt(days));
+
+            window.location.href = 'start-development.html';
+        });
+    </script>
+</body>
+
+</html>
